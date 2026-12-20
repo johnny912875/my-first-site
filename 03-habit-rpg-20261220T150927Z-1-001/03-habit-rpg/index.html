@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit RPG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚔️ HABIT RPG</h1>
+      <div class="level-badge" id="levelBadge">Level 1</div>
+      <div class="xp-bar-wrapper">
+        <div class="xp-bar" id="xpBar"></div>
+      </div>
+      <div class="xp-info" id="xpInfo">0 XP · до Level 2: 100</div>
+    </header>
+
+    <form id="habitForm" class="habit-form">
+      <input type="text" id="habitInput" placeholder="Новая привычка..." autocomplete="off" maxlength="40">
+      <button type="submit">Добавить</button>
+    </form>
+
+    <ul id="habitList" class="habit-list"></ul>
+
+    <div id="emptyMsg" class="empty-msg">Привычек пока нет. Добавьте первую!</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
