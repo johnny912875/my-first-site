@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Храпач Евгений — Начинающий AI-разработчик</title>
-  <meta name="description" content="Персональный сайт начинающего AI-разработчика." />
+  <title>Храпач Евгений — Портфолио AI-разработчика</title>
+  <meta name="description" content="Портфолио начинающего AI-разработчика Храпача Евгения: сайты, браузерные игры, Habit RPG, Telegram Smart Tasks и MovieMatch." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
-  <!-- Этот маленький скрипт нужен, чтобы анимации появления работали без мигания -->
   <script>document.documentElement.classList.add('js');</script>
 
   <style>
@@ -14,31 +13,34 @@
     :root {
       --bg: #f6f7fb;
       --bg-soft: #ffffff;
+      --bg-card: #ffffff;
       --text: #12141a;
       --muted: #5a6377;
       --border: rgba(18, 20, 26, 0.10);
       --accent: #6c5ce7;
       --accent-2: #0fb9a0;
       --shadow: 0 12px 32px rgba(18, 20, 26, 0.08);
-      --header-bg: rgba(246, 247, 251, 0.75);
+      --header-bg: rgba(246, 247, 251, 0.80);
+      --term-bg: #0c0e13;
+      --term-text: #d7e0f2;
+      --term-accent: #2ee6c4;
     }
 
-    /* Тёмная тема: те же переменные, другие значения */
     html[data-theme="dark"] {
       --bg: #0c0e13;
       --bg-soft: #141821;
+      --bg-card: #141821;
       --text: #eef1f8;
       --muted: #98a2b8;
       --border: rgba(255, 255, 255, 0.09);
       --accent: #9b8cff;
       --accent-2: #2ee6c4;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      --header-bg: rgba(12, 14, 19, 0.70);
+      --header-bg: rgba(12, 14, 19, 0.78);
     }
 
     /* ==================== 2. БАЗОВЫЕ СТИЛИ ==================== */
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -52,7 +54,6 @@
       overflow-x: hidden;
     }
 
-    /* Мягкие цветные пятна на фоне */
     body::before {
       content: "";
       position: fixed;
@@ -66,12 +67,13 @@
 
     .container {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 22px;
     }
 
     a { color: inherit; }
+    img { max-width: 100%; display: block; }
 
     /* ==================== 3. ШАПКА ==================== */
     .header {
@@ -88,7 +90,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       height: 68px;
     }
 
@@ -112,13 +114,13 @@
 
     .nav {
       display: flex;
-      gap: 26px;
+      gap: 22px;
       margin-left: auto;
       margin-right: 8px;
     }
 
     .nav a {
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--muted);
       text-decoration: none;
       transition: color 0.2s ease;
@@ -126,7 +128,6 @@
 
     .nav a:hover { color: var(--text); }
 
-    /* Кнопка темы */
     .theme-btn {
       width: 42px;
       height: 42px;
@@ -156,7 +157,6 @@
       stroke-linejoin: round;
     }
 
-    /* По умолчанию (светлая тема) показываем луну, в тёмной — солнце */
     .icon-sun { display: none; }
     .icon-moon { display: block; }
     html[data-theme="dark"] .icon-sun { display: block; }
@@ -167,17 +167,24 @@
       min-height: calc(100svh - 68px);
       display: flex;
       align-items: center;
-      padding: 60px 0 80px;
+      padding: 56px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
     }
 
     .hero-inner > * {
       animation: fadeUp 0.7s ease both;
     }
     .hero-inner > *:nth-child(1) { animation-delay: 0.05s; }
-    .hero-inner > *:nth-child(2) { animation-delay: 0.13s; }
-    .hero-inner > *:nth-child(3) { animation-delay: 0.21s; }
-    .hero-inner > *:nth-child(4) { animation-delay: 0.29s; }
-    .hero-inner > *:nth-child(5) { animation-delay: 0.37s; }
+    .hero-inner > *:nth-child(2) { animation-delay: 0.12s; }
+    .hero-inner > *:nth-child(3) { animation-delay: 0.19s; }
+    .hero-inner > *:nth-child(4) { animation-delay: 0.26s; }
+    .hero-inner > *:nth-child(5) { animation-delay: 0.33s; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(18px); }
@@ -212,8 +219,8 @@
     }
 
     .hero h1 {
-      margin: 20px 0 10px;
-      font-size: clamp(2.2rem, 6.5vw, 4rem);
+      margin: 18px 0 10px;
+      font-size: clamp(2.1rem, 6vw, 3.8rem);
       line-height: 1.05;
       letter-spacing: -1.6px;
     }
@@ -226,8 +233,8 @@
     }
 
     .subtitle {
-      margin: 0 0 18px;
-      font-size: clamp(1.05rem, 2.6vw, 1.4rem);
+      margin: 0 0 16px;
+      font-size: clamp(1.05rem, 2.4vw, 1.35rem);
       font-weight: 600;
       color: var(--accent);
       letter-spacing: -0.3px;
@@ -235,8 +242,8 @@
 
     .hero-text {
       margin: 0;
-      max-width: 580px;
-      font-size: 1.03rem;
+      max-width: 560px;
+      font-size: 1rem;
       color: var(--muted);
     }
 
@@ -244,7 +251,45 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 32px;
+      margin-top: 28px;
+    }
+
+    .hero-avatar-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-avatar {
+      width: min(260px, 68vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(108, 92, 231, 0.25), rgba(15, 185, 160, 0.25));
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-avatar::after {
+      content: "🤖";
+      font-size: clamp(88px, 18vw, 132px);
+      line-height: 1;
+    }
+
+    .hero-avatar-ring {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 1px dashed rgba(108, 92, 231, 0.45);
+      animation: spin 18s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
     /* ==================== 5. КНОПКИ ==================== */
@@ -253,7 +298,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 26px;
+      padding: 12px 24px;
       border-radius: 999px;
       font-size: 15px;
       font-weight: 600;
@@ -286,20 +331,25 @@
       border-color: var(--accent);
     }
 
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 13.5px;
+    }
+
     /* ==================== 6. СЕКЦИИ И КАРТОЧКИ ==================== */
-    .section { padding: 84px 0; }
+    .section { padding: 76px 0; }
     section[id] { scroll-margin-top: 86px; }
 
     .section-title {
       margin: 0 0 12px;
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-size: clamp(1.55rem, 3.8vw, 2.15rem);
       letter-spacing: -0.9px;
       line-height: 1.15;
     }
 
     .section-sub {
-      margin: 0 0 34px;
-      max-width: 620px;
+      margin: 0 0 32px;
+      max-width: 640px;
       color: var(--muted);
     }
 
@@ -310,10 +360,10 @@
     }
 
     .card {
-      background: var(--bg-soft);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 26px;
+      padding: 24px;
       box-shadow: var(--shadow);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -324,25 +374,25 @@
     }
 
     .card-icon {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       display: grid;
       place-items: center;
       font-size: 22px;
       border-radius: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       background: linear-gradient(135deg, rgba(108, 92, 231, 0.18), rgba(15, 185, 160, 0.18));
     }
 
     .card h3 {
       margin: 0 0 8px;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       letter-spacing: -0.3px;
     }
 
     .card p {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--muted);
     }
 
@@ -352,26 +402,275 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     .chip {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
-      padding: 6px 13px;
+      padding: 5px 12px;
       border-radius: 999px;
       color: var(--accent);
       background: rgba(108, 92, 231, 0.12);
       border: 1px solid rgba(108, 92, 231, 0.25);
     }
 
-    .card-empty {
-      border-style: dashed;
-      box-shadow: none;
-      background: transparent;
+    /* ==================== 7. НАВЫКИ ==================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
     }
 
-    /* ==================== 7. КОНТАКТЫ ==================== */
+    .skill-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .skill-block h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    .skill-row {
+      margin-bottom: 12px;
+    }
+
+    .skill-row:last-child { margin-bottom: 0; }
+
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .skill-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(108, 92, 231, 0.12);
+      overflow: hidden;
+    }
+
+    .skill-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    /* ==================== 8. ПРОЕКТЫ ==================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .projects-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(108, 92, 231, 0.5);
+    }
+
+    .project-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #1b2233, #2a3352);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .project-card:hover .project-thumb img {
+      transform: scale(1.04);
+    }
+
+    .project-mission {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(12, 14, 19, 0.78);
+      color: #c8ff6b;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+    }
+
+    .project-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-body h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .project-desc {
+      margin: 0 0 12px;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .project-learned {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .project-learned strong {
+      color: var(--text);
+    }
+
+    .project-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+    }
+
+    .project-actions a,
+    .project-actions button {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .project-actions a:hover,
+    .project-actions button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .project-actions .primary-link {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .project-actions .primary-link:hover {
+      color: #fff;
+      opacity: 0.92;
+    }
+
+    /* ==================== 9. МОЙ ПУТЬ ==================== */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(var(--accent), var(--accent-2));
+      opacity: 0.4;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 22px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 0 4px rgba(15, 185, 160, 0.18);
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* ==================== 10. КОНТАКТЫ ==================== */
     .contacts-grid {
       display: grid;
       gap: 14px;
@@ -411,7 +710,179 @@
     .contact-card strong { display: block; font-size: 15px; }
     .contact-card small { color: var(--muted); font-size: 13px; }
 
-    /* ==================== 8. ПОДВАЛ ==================== */
+    /* ==================== 11. DEVELOPER TERMINAL (CHALLENGE) ==================== */
+    .terminal-wrap {
+      background: var(--term-bg);
+      border: 1px solid rgba(46, 230, 196, 0.25);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+      font-family: "Consolas", "Fira Code", "Courier New", monospace;
+    }
+
+    .terminal-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #11151f;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #98a2b8;
+      font-size: 13px;
+    }
+
+    .term-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ff5f56;
+    }
+    .term-dot:nth-child(2) { background: #ffbd2e; }
+    .term-dot:nth-child(3) { background: #27c93f; }
+
+    .terminal-body {
+      padding: 18px;
+      min-height: 220px;
+      max-height: 360px;
+      overflow-y: auto;
+      color: var(--term-text);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .term-line { margin-bottom: 6px; white-space: pre-wrap; word-break: break-word; }
+    .term-cmd { color: var(--term-accent); }
+    .term-dim { color: #7c879e; }
+
+    .terminal-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #10141d;
+    }
+
+    .terminal-prompt {
+      color: var(--term-accent);
+      font-weight: 700;
+    }
+
+    .terminal-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--term-text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .terminal-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .term-chip {
+      background: #171c28;
+      border: 1px solid rgba(46, 230, 196, 0.22);
+      color: var(--term-text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .term-chip:hover {
+      border-color: var(--term-accent);
+      color: var(--term-accent);
+    }
+
+    /* ==================== 12. МОДАЛЬНОЕ ОКНО ПРОЕКТА ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 8, 12, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: min(720px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      padding: 24px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal h3 {
+      margin: 0 40px 8px 0;
+      font-size: 1.4rem;
+    }
+
+    .modal-meta {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .modal-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin: 14px 0 18px;
+      background: #1b2233;
+    }
+
+    .modal-section {
+      margin-bottom: 14px;
+    }
+
+    .modal-section h4 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+    }
+
+    .modal-section p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* ==================== 13. ПОДВАЛ ==================== */
     .footer {
       border-top: 1px solid var(--border);
       padding: 30px 0;
@@ -427,7 +898,7 @@
       align-items: center;
     }
 
-    /* ==================== 9. АНИМАЦИЯ ПОЯВЛЕНИЯ ПРИ ПРОКРУТКЕ ==================== */
+    /* ==================== 14. АНИМАЦИИ ПРИ ПРОКРУТКЕ ==================== */
     .js .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -439,32 +910,25 @@
       transform: none;
     }
 
-    .js .grid .reveal:nth-child(2) { transition-delay: 0.10s; }
-    .js .grid .reveal:nth-child(3) { transition-delay: 0.20s; }
-
-    /* ==================== 10. АДАПТИВНОСТЬ ==================== */
-    @media (max-width: 780px) {
+    /* ==================== 15. АДАПТИВНОСТЬ ==================== */
+    @media (max-width: 860px) {
       .nav { display: none; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-avatar-wrap { order: -1; }
+      .hero-avatar { width: 170px; }
       .header-inner { height: 60px; }
-      .hero {
-        min-height: auto;
-        padding: 52px 0 64px;
-      }
-      .section { padding: 62px 0; }
+      .hero { min-height: auto; padding: 44px 0 56px; }
+      .section { padding: 58px 0; }
     }
 
     @media (max-width: 520px) {
       .hero-actions { flex-direction: column; }
       .hero-actions .btn { width: 100%; }
-      .card { padding: 22px; }
-      .gradient { display: inline; }
+      .card { padding: 20px; }
     }
 
-    /* Уважаем настройку «уменьшить анимации» в системе */
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         animation: none !important;
         transition: none !important;
       }
@@ -487,7 +951,9 @@
         <a href="#about">Обо мне</a>
         <a href="#skills">Навыки</a>
         <a href="#projects">Проекты</a>
-        <a href="#contacts">Контакты</a>
+        <a href="#path">Мой путь</a>
+        <a href="#terminal">Терминал</a>
+        <a href="#contacts">Ссылки</a>
       </nav>
 
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Переключить светлую и тёмную тему">
@@ -503,23 +969,32 @@
   </header>
 
   <main id="top">
-    <!-- ==================== ПЕРВЫЙ ЭКРАН ==================== -->
+    <!-- ==================== ГЛАВНЫЙ ЭКРАН ==================== -->
     <section class="hero">
-      <div class="container hero-inner">
-        <span class="badge"><span class="pulse"></span>Открыт к обучению и стажировке</span>
+      <div class="container hero-grid">
+        <div class="hero-inner">
+          <span class="badge"><span class="pulse"></span>Открыт к обучению и стажировке</span>
 
-        <h1>Привет, я <span class="gradient">Храпач Евгений</span></h1>
+          <h1>Привет, я <span class="gradient">Храпач Евгений</span></h1>
 
-        <p class="subtitle">Начинающий AI-разработчик</p>
+          <p class="subtitle">Начинающий AI-разработчик</p>
 
-        <p class="hero-text">
-          Учусь создавать сайты, Telegram-ботов и приложения с искусственным интеллектом.
-          Люблю разбираться в новом, писать код и превращать идеи в работающие проекты.
-        </p>
+          <p class="hero-text">
+            Учусь создавать сайты, браузерные игры, Telegram-ботов и приложения с использованием
+            искусственного интеллекта. За семестр прошёл путь от первого HTML-сайта до полноценного
+            портфолио из пяти проектов.
+          </p>
 
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">Мои проекты</a>
-          <a href="#contacts" class="btn btn-ghost">Связаться со мной</a>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Мои проекты</a>
+            <a href="https://github.com/johnny912875" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="hero-avatar-wrap">
+          <div class="hero-avatar" aria-label="Аватар-эмодзи робота">
+            <span class="hero-avatar-ring"></span>
+          </div>
         </div>
       </div>
     </section>
@@ -531,13 +1006,13 @@
 
         <div class="card about-card reveal">
           <p>
-            Меня зовут Евгений. Я только начинаю путь в разработке и сейчас активно
-            изучаю HTML, CSS и JavaScript — базовые технологии, на которых держится любой сайт.
+            Меня зовут Евгений, мне 17 лет. Я начинающий разработчик и студент курса AI Level UP.
+            Изучаю веб-разработку, Python и использую AI как помощника в написании и разборе кода.
           </p>
           <p>
-            Мне 17 лет. Я интересуюсь играми, технологиями и искусственным интеллектом.
-            Хочу научиться создавать собственные приложения и автоматизации.
-
+            Мне интересны игры, технологии, Telegram-боты и автоматизация. В своих проектах я
+            стараюсь не просто копировать код, а понимать логику и самостоятельно улучшать дизайн
+            и функциональность.
           </p>
 
           <div class="chips">
@@ -545,36 +1020,69 @@
             <span class="chip">CSS</span>
             <span class="chip">JavaScript</span>
             <span class="chip">Python</span>
+            <span class="chip">Google Apps Script</span>
             <span class="chip">AI-инструменты</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ЧТО ХОЧУ НАУЧИТЬСЯ СОЗДАВАТЬ ==================== -->
+    <!-- ==================== НАВЫКИ ==================== -->
     <section class="section" id="skills">
       <div class="container">
-        <h2 class="section-title reveal">Что я хочу научиться создавать</h2>
-        <p class="section-sub reveal">Три направления, в которых я хочу вырасти как разработчик.</p>
+        <h2 class="section-title reveal">Мои навыки</h2>
+        <p class="section-sub reveal">
+          Только те технологии и инструменты, которые реально использовались в учебных проектах.
+        </p>
 
-        <div class="grid">
-          <article class="card reveal">
-            <div class="card-icon">🎮</div>
-            <h3>Игры</h3>
-            <p>Разработка мини-игр на JavaScript: от простых аркад до логических головоломок с адаптацией под мобильные устройства.</p>
-          </article>
+        <div class="skills-grid">
+          <div class="skill-block reveal">
+            <h3>🌐 Frontend и вёрстка</h3>
+            <div class="skill-row">
+              <div class="skill-meta"><span>HTML5 / семантика</span><span>85%</span></div>
+              <div class="skill-bar"><span style="width:85%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-meta"><span>CSS / адаптивность / темы</span><span>80%</span></div>
+              <div class="skill-bar"><span style="width:80%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-meta"><span>JavaScript / DOM / события</span><span>75%</span></div>
+              <div class="skill-bar"><span style="width:75%"></span></div>
+            </div>
+          </div>
 
-          <article class="card reveal">
-            <div class="card-icon">🤖</div>
-            <h3>Telegram-боты</h3>
-            <p>Боты, которые помогают людям: отвечают на вопросы, принимают заказы и присылают уведомления.</p>
-          </article>
+          <div class="skill-block reveal">
+            <h3>🎮 Логика и данные</h3>
+            <div class="skill-row">
+              <div class="skill-meta"><span>Canvas API и игровой цикл</span><span>75%</span></div>
+              <div class="skill-bar"><span style="width:75%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-meta"><span>localStorage и JSON</span><span>80%</span></div>
+              <div class="skill-bar"><span style="width:80%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-meta"><span>CRUD без библиотек</span><span>78%</span></div>
+              <div class="skill-bar"><span style="width:78%"></span></div>
+            </div>
+          </div>
 
-          <article class="card reveal">
-            <div class="card-icon">✨</div>
-            <h3>AI-приложения</h3>
-            <p>Сервисы с искусственным интеллектом: генерация текстов, работа с изображениями и умные помощники.</p>
-          </article>
+          <div class="skill-block reveal">
+            <h3>🤖 Боты, API и Python</h3>
+            <div class="skill-row">
+              <div class="skill-meta"><span>Telegram Bot API / Webhook</span><span>70%</span></div>
+              <div class="skill-bar"><span style="width:70%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-meta"><span>Google Apps Script + Sheets</span><span>72%</span></div>
+              <div class="skill-bar"><span style="width:72%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-meta"><span>Python / Streamlit / TMDB API</span><span>68%</span></div>
+              <div class="skill-bar"><span style="width:68%"></span></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -582,45 +1090,163 @@
     <!-- ==================== ПРОЕКТЫ ==================== -->
     <section class="section" id="projects">
       <div class="container">
-        <h2 class="section-title reveal">Посмотреть, что я сделал</h2>
-        <p class="section-sub reveal">Пока здесь только первая работа — но это только начало.</p>
+        <h2 class="section-title reveal">Мои проекты</h2>
+        <p class="section-sub reveal">
+          Пять работ за семестр. Нажмите на карточку или «Подробнее», чтобы открыть полный разбор:
+          задача, технологии, чему научился и мой личный вклад.
+        </p>
 
-        <div class="grid">
-          <article class="card reveal">
-            <div class="card-icon">🚀</div>
-            <h3>Мой первый сайт</h3>
+        <div class="filter-bar reveal" id="filterBar" aria-label="Фильтр проектов"></div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== МОЙ ПУТЬ ==================== -->
+    <section class="section" id="path">
+      <div class="container">
+        <h2 class="section-title reveal">Мой путь</h2>
+        <p class="section-sub reveal">
+          С чего начал в первом практическом задании и чему научился к финалу семестра.
+        </p>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <h3>Практика №1 — первый сайт</h3>
             <p>
-              Эта страница — моя первая практическая работа. Сделана на чистом HTML, CSS
-              и JavaScript: без библиотек, фреймворков и серверов.
+              Сделал одностраничный персональный сайт на чистом HTML, CSS и JavaScript:
+              тёмная/светлая тема с сохранением в localStorage, плавные появления блоков,
+              адаптивная сетка и контакты.
             </p>
-            <div class="chips">
-              <span class="chip">HTML</span>
-              <span class="chip">CSS</span>
-              <span class="chip">JavaScript</span>
-            </div>
           </article>
 
-          <article class="card card-empty reveal">
-            <div class="card-icon">➕</div>
-            <h3>Здесь будет новый проект</h3>
-            <p>Я как раз учусь — скоро добавлю сюда следующую работу.</p>
+          <article class="timeline-item reveal">
+            <h3>Практика №2 — браузерная игра Flappy Bird</h3>
+            <p>
+              Освоил Canvas, игровой цикл через requestAnimationFrame, физику полёта,
+              генерацию труб, подсчёт очков, паузу, перезапуск и сохранение рекорда.
+            </p>
+          </article>
+
+          <article class="timeline-item reveal">
+            <h3>Практика №3 — Habit RPG</h3>
+            <p>
+              Научился хранить состояние приложения в массиве объектов, сериализовать его через
+              JSON.stringify / JSON.parse, делать CRUD и валидировать данные из localStorage.
+            </p>
+          </article>
+
+          <article class="timeline-item reveal">
+            <h3>Практика №4 — Telegram Smart Tasks</h3>
+            <p>
+              Разобрался с Google Apps Script, таблицами Google Sheets как базой данных,
+              Telegram Bot API, вебхуками и защитой от повторной обработки обновлений.
+            </p>
+          </article>
+
+          <article class="timeline-item reveal">
+            <h3>Практика №5 — MovieMatch</h3>
+            <p>
+              Познакомился с Python, Streamlit, внешним API TMDB, обработкой ошибок 401/429
+              и аккуратной работой с токеном через .env.
+            </p>
+          </article>
+
+          <article class="timeline-item reveal">
+            <h3>Практика №12 — Portfolio 2.0</h3>
+            <p>
+              Собрал все работы в единое портфолио, добавил фильтрацию, модальные разборы проектов
+              и интерактивный Developer Terminal, опубликовал сайт на GitHub Pages.
+            </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== КОНТАКТЫ ==================== -->
+    <!-- ==================== СЛЕДУЮЩИЕ ЦЕЛИ ==================== -->
+    <section class="section" id="goals">
+      <div class="container">
+        <h2 class="section-title reveal">Мои следующие цели</h2>
+        <p class="section-sub reveal">Технологии и проекты, которые хочу освоить дальше.</p>
+
+        <div class="grid">
+          <article class="card reveal">
+            <div class="card-icon">⚛️</div>
+            <h3>Освоить React или Vue</h3>
+            <p>Научиться собирать более сложные интерфейсы с компонентами и состоянием.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">🗄️</div>
+            <h3>Базы данных и backend</h3>
+            <p>Подключить полноценную БД к Telegram-боту и научиться деплоить серверную часть.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">🤖</div>
+            <h3>AI-приложения</h3>
+            <p>Сделать полезный сервис с LLM: умный помощник по задачам или рекомендациям.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DEVELOPER TERMINAL (CHALLENGE) ==================== -->
+    <section class="section" id="terminal">
+      <div class="container">
+        <h2 class="section-title reveal">Developer Terminal</h2>
+        <p class="section-sub reveal">
+          Интерактивная консоль портфолио. Введите команду или нажмите подсказку ниже:
+          <code>help</code>, <code>about</code>, <code>skills</code>, <code>projects</code>,
+          <code>project 2</code>, <code>goals</code>, <code>contact</code>, <code>theme</code>.
+        </p>
+
+        <div class="terminal-wrap reveal">
+          <div class="terminal-top">
+            <span class="term-dot"></span>
+            <span class="term-dot"></span>
+            <span class="term-dot"></span>
+            <span>evgeniy@portfolio:~</span>
+          </div>
+
+          <div class="terminal-body" id="terminalBody" aria-live="polite"></div>
+
+          <form class="terminal-form" id="terminalForm">
+            <span class="terminal-prompt">evgeniy@portfolio:~$</span>
+            <input
+              type="text"
+              class="terminal-input"
+              id="terminalInput"
+              placeholder="Введите help и нажмите Enter..."
+              autocomplete="off"
+              aria-label="Команда терминала"
+            />
+          </form>
+        </div>
+
+        <div class="terminal-quick">
+          <button class="term-chip" type="button" data-cmd="help">help</button>
+          <button class="term-chip" type="button" data-cmd="about">about</button>
+          <button class="term-chip" type="button" data-cmd="skills">skills</button>
+          <button class="term-chip" type="button" data-cmd="projects">projects</button>
+          <button class="term-chip" type="button" data-cmd="project 1">project 1</button>
+          <button class="term-chip" type="button" data-cmd="goals">goals</button>
+          <button class="term-chip" type="button" data-cmd="contact">contact</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ССЫЛКИ ==================== -->
     <section class="section" id="contacts">
       <div class="container">
-        <h2 class="section-title reveal">Контакты</h2>
-        <p class="section-sub reveal">Открыт к знакомству, обучению и небольшим проектам.</p>
+        <h2 class="section-title reveal">Мои ссылки</h2>
+        <p class="section-sub reveal">Открыт к обучению, стажировке и небольшим проектам.</p>
 
         <div class="contacts-grid">
-          <a class="contact-card reveal" href="mailto:evgeniykhrapach2009@gmail.com">
-            <span class="contact-icon">✉️</span>
+          <a class="contact-card reveal" href="https://github.com/johnny912875" target="_blank" rel="noopener">
+            <span class="contact-icon">💻</span>
             <span>
-              <strong>Email</strong>
-              <small>evgeniykhrapach2009@gmail.com</small>
+              <strong>GitHub</strong>
+              <small>github.com/johnny912875</small>
             </span>
           </a>
 
@@ -632,11 +1258,11 @@
             </span>
           </a>
 
-          <a class="contact-card reveal" href="https://github.com/johnny912875" target="_blank" rel="noopener">
-            <span class="contact-icon">💻</span>
+          <a class="contact-card reveal" href="mailto:evgeniykhrapach2009@gmail.com">
+            <span class="contact-icon">✉️</span>
             <span>
-              <strong>GitHub</strong>
-              <small>github.com/johnny912875</small>
+              <strong>Email</strong>
+              <small>evgeniykhrapach2009@gmail.com</small>
             </span>
           </a>
         </div>
@@ -647,60 +1273,489 @@
   <!-- ==================== ПОДВАЛ ==================== -->
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© <span id="year">2026</span> Храпач Евгений</span>
-      <span>Сделано на HTML, CSS и JavaScript</span>
+      <span>© <span id="year">2026</span> Храпач Евгений · AI Level UP</span>
+      <span>Практическая работа №12 — Portfolio 2.0</span>
     </div>
   </footer>
 
+  <!-- ==================== МОДАЛЬНОЕ ОКНО ==================== -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть окно">✕</button>
+      <div class="modal-meta" id="modalMission"></div>
+      <h3 id="modalTitle"></h3>
+      <img class="modal-img" id="modalImg" alt="" />
+      <div class="modal-section">
+        <h4>Задача и описание</h4>
+        <p id="modalDesc"></p>
+      </div>
+      <div class="modal-section">
+        <h4>Технологии</h4>
+        <div class="chips" id="modalTech"></div>
+      </div>
+      <div class="modal-section">
+        <h4>Чему я научился</h4>
+        <p id="modalLearned"></p>
+      </div>
+      <div class="modal-section">
+        <h4>Что сделал самостоятельно</h4>
+        <p id="modalPersonal"></p>
+      </div>
+      <div class="project-actions" id="modalLinks"></div>
+    </div>
+  </div>
+
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    /* ---------- 1. Переключение светлой и тёмной темы ---------- */
+    /* ============================================================
+       1. ДАННЫЕ ПРОЕКТОВ (удобно добавлять 6-й проект)
+       ============================================================ */
+    const PROJECTS = [
+      {
+        id: 1,
+        mission: "Практика №1",
+        title: "Мой первый сайт",
+        category: "web",
+        categoryLabel: "Web",
+        image: "images/project-1.png",
+        fallbackEmoji: "🌐",
+        tech: ["HTML", "CSS", "JavaScript", "AI Coding"],
+        shortDesc:
+          "Мой первый персональный сайт: адаптивная страница с тёмной/светлой темой, плавными анимациями появления и блоком контактов.",
+        fullDesc:
+          "Одностраничный сайт-визитка, созданный на чистом HTML, CSS и JavaScript без библиотек. Реализованы переключение темы с сохранением выбора в localStorage, анимации при прокрутке через IntersectionObserver, адаптивная сетка и актуальный год в подвале.",
+        learned:
+          "Семантическая вёрстка, CSS-переменные, работа с DOM и localStorage, адаптивность, базовые анимации и аккуратная структура кода.",
+        personal:
+          "Добавил иконку сайта (эмодзи робота), указал свои реальные контакты и переработал раздел целей — заменил пункт про сайты на разработку игр.",
+        demo: "https://johnny912875.github.io/my-first-site/",
+        code: "https://github.com/johnny912875/my-first-site"
+      },
+      {
+        id: 2,
+        mission: "Практика №2",
+        title: "Flappy Bird",
+        category: "game",
+        categoryLabel: "Игры",
+        image: "images/project-2.png",
+        fallbackEmoji: "🎮",
+        tech: ["HTML5 Canvas", "CSS", "JavaScript", "localStorage"],
+        shortDesc:
+          "Браузерная игра в стиле Flappy Bird на весь экран: физика полёта, трубы, облака, пауза, перезапуск и рекорд.",
+        fullDesc:
+          "Аркада на Canvas: птица управляется кликом мыши, гравитация и сила прыжка настроены под комфортный темп, проём между трубами адаптируется под высоту окна. Есть облака на фоне, пауза, перезапуск, HUD со счётом и сохранение рекорда в localStorage.",
+        learned:
+          "Игровой цикл через requestAnimationFrame, обработка событий мыши, физика, коллизии, отрисовка примитивов и градиентов на Canvas.",
+        personal:
+          "Сделал игру на весь экран и полностью изменил дизайн, перенёс кнопку перезапуска в центр экрана при проигрыше и добавил тряску экрана.",
+        demo: "https://johnny912875.github.io/my-first-site/02-game/",
+        code: "https://github.com/johnny912875/my-first-site"
+      },
+      {
+        id: 3,
+        mission: "Практика №3",
+        title: "Habit RPG",
+        category: "app",
+        categoryLabel: "Приложения",
+        image: "images/project-3.png",
+        fallbackEmoji: "⚔️",
+        tech: ["HTML", "CSS", "JavaScript", "localStorage", "JSON"],
+        shortDesc:
+          "Трекер привычек в формате RPG: добавляйте привычки, отмечайте выполнение, получайте XP и повышайте уровень.",
+        fullDesc:
+          "Веб-приложение для отслеживания привычек с тёмной RPG-темой. Каждая привычка даёт 10 XP, опыт копится, уровень считается по формуле 1 + Math.floor(XP / 100). Данные сохраняются в localStorage и переживают перезагрузку страницы.",
+        learned:
+          "Хранение состояния в массиве объектов, JSON.stringify / JSON.parse, CRUD без библиотек, валидация данных при загрузке через try/catch.",
+        personal:
+          "Самостоятельно реализовал полную логику CRUD, возврат XP при снятии отметки и удалении привычки, а также прогресс-бар до следующего уровня.",
+        demo: "https://johnny912875.github.io/my-first-site/03-habit-rpg/",
+        code: "https://github.com/johnny912875/my-first-site"
+      },
+      {
+        id: 4,
+        mission: "Практика №4",
+        title: "Telegram Smart Tasks",
+        category: "bot",
+        categoryLabel: "Боты",
+        image: "images/project-4.png",
+        fallbackEmoji: "🤖",
+        tech: ["Google Apps Script", "Google Sheets", "Telegram Bot API", "Webhook"],
+        shortDesc:
+          "Telegram-бот и веб-трекер задач на Google Apps Script: привычки хранятся в Google Sheets, поддерживаются команды и экспорт для AI.",
+        fullDesc:
+          "Бот принимает команды /start, /list, /add, /done и /ai, ведёт список привычек и отметок в Google Sheets. Веб-интерфейс на HTMLService позволяет отмечать задачи и готовить текстовый экспорт за 7 дней для анализа с помощью AI. Защита от дублей обновлений реализована через LockService и CacheService.",
+        learned:
+          "Работа с Google Apps Script, таблицами как БД, Telegram Bot API, вебхуками, PropertiesService для хранения секретов и защиты от повторной обработки.",
+        personal:
+          "Разобрал и адаптировал логику хранения в Sheets, добавил экспорт статистики за 7 дней для AI и проверил работу вебхука.",
+        demo: "https://github.com/johnny912875/my-first-site",
+        code: "https://github.com/johnny912875/my-first-site"
+      },
+      {
+        id: 5,
+        mission: "Практика №5",
+        title: "MovieMatch",
+        category: "python",
+        categoryLabel: "Python / API",
+        image: "images/project-5.png",
+        fallbackEmoji: "🎬",
+        tech: ["Python", "Streamlit", "TMDB API", "Requests", "dotenv"],
+        shortDesc:
+          "Сервис подбора фильмов по настроению и компании на Streamlit с реальным API TMDB, рейтингом и годом выпуска.",
+        fullDesc:
+          "Пользователь выбирает настроение, компанию, минимальный рейтинг и год — приложение запрашивает TMDB API, перемешивает результаты и показывает 3 фильма с постерами, рейтингом, годом и описанием. Предусмотрена обработка ошибок 401, 429 и сетевых сбоев, а также просмотр сырого JSON-ответа.",
+        learned:
+          "Основы Python, Streamlit, работа с внешним REST API, передача токена через .env, обработка HTTP-ошибок и вывод данных в интерфейс.",
+        personal:
+          "Настроил фильтрацию по жанрам и возрасту, добавил отдельное правило для семейного просмотра и блок просмотра сырого ответа API.",
+        demo: "https://github.com/johnny912875/my-first-site",
+        code: "https://github.com/johnny912875/my-first-site"
+      }
+    ];
+
+    /* Запасная картинка-заглушка, если реальный скриншот ещё не добавлен */
+    function makeFallbackImage(emoji) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1b2233"/>
+            <stop offset="100%" stop-color="#2b3560"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="450" fill="url(#g)"/>
+        <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-size="120">${emoji}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    /* ============================================================
+       2. ПЕРЕКЛЮЧЕНИЕ ТЕМЫ
+       ============================================================ */
     const root = document.documentElement;
-    const themeBtn = document.getElementById('themeBtn');
+    const themeBtn = document.getElementById("themeBtn");
 
     function setTheme(theme) {
-      if (theme === 'dark') {
-        root.setAttribute('data-theme', 'dark');
+      if (theme === "dark") {
+        root.setAttribute("data-theme", "dark");
       } else {
-        root.removeAttribute('data-theme');
+        root.removeAttribute("data-theme");
       }
-      localStorage.setItem('theme', theme); // запоминаем выбор
+      localStorage.setItem("theme", theme);
     }
 
-    // При загрузке: берём сохранённую тему или системную настройку
-    const savedTheme = localStorage.getItem('theme');
+    const savedTheme = localStorage.getItem("theme");
     if (savedTheme) {
       setTheme(savedTheme);
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      setTheme('dark');
+    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      setTheme("dark");
     }
 
-    themeBtn.addEventListener('click', function () {
-      const isDark = root.getAttribute('data-theme') === 'dark';
-      setTheme(isDark ? 'light' : 'dark');
+    themeBtn.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      setTheme(isDark ? "light" : "dark");
     });
 
-    /* ---------- 2. Плавное появление блоков при прокрутке ---------- */
-    const revealItems = document.querySelectorAll('.reveal');
+    /* ============================================================
+       3. РЕНДЕР ПРОЕКТОВ + ФИЛЬТРАЦИЯ + МОДАЛЬНОЕ ОКНО
+       ============================================================ */
+    const projectsGrid = document.getElementById("projectsGrid");
+    const filterBar = document.getElementById("filterBar");
 
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
+    const CATEGORIES = [
+      { key: "all", label: "Все проекты" },
+      { key: "web", label: "Web" },
+      { key: "game", label: "Игры" },
+      { key: "app", label: "Приложения" },
+      { key: "bot", label: "Боты" },
+      { key: "python", label: "Python / API" }
+    ];
+
+    let activeCategory = "all";
+
+    function renderFilters() {
+      filterBar.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (cat.key === activeCategory ? " active" : "");
+        btn.textContent = cat.label;
+        btn.addEventListener("click", () => {
+          activeCategory = cat.key;
+          renderFilters();
+          renderProjects();
         });
-      }, { threshold: 0.15 });
-
-      revealItems.forEach(function (item) { observer.observe(item); });
-    } else {
-      // Если браузер старый — просто показываем всё сразу
-      revealItems.forEach(function (item) { item.classList.add('visible'); });
+        filterBar.appendChild(btn);
+      });
     }
 
-    /* ---------- 3. Актуальный год в подвале ---------- */
-    document.getElementById('year').textContent = new Date().getFullYear();
+    function renderProjects() {
+      projectsGrid.innerHTML = "";
+
+      const visible =
+        activeCategory === "all"
+          ? PROJECTS
+          : PROJECTS.filter((p) => p.category === activeCategory);
+
+      visible.forEach((project) => {
+        const card = document.createElement("article");
+        card.className = "project-card reveal visible";
+
+        card.innerHTML = `
+          <div class="project-thumb" data-open="${project.id}">
+            <span class="project-mission">${project.mission}</span>
+            <img
+              src="${project.image}"
+              alt="Скриншот проекта ${project.title}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='${makeFallbackImage(project.fallbackEmoji)}'"
+            />
+          </div>
+          <div class="project-body">
+            <h3>${project.title}</h3>
+            <p class="project-desc">${project.shortDesc}</p>
+            <p class="project-learned"><strong>Чему научился:</strong> ${project.learned}</p>
+            <div class="chips">
+              ${project.tech.map((t) => `<span class="chip">${t}</span>`).join("")}
+            </div>
+            <div class="project-actions">
+              <button type="button" class="primary-link" data-open="${project.id}">Подробнее</button>
+              <a href="${project.demo}" target="_blank" rel="noopener">Демо / код</a>
+              <a href="${project.code}" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        `;
+
+        projectsGrid.appendChild(card);
+      });
+    }
+
+    /* Модальное окно */
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+    const modalMission = document.getElementById("modalMission");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalImg = document.getElementById("modalImg");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalTech = document.getElementById("modalTech");
+    const modalLearned = document.getElementById("modalLearned");
+    const modalPersonal = document.getElementById("modalPersonal");
+    const modalLinks = document.getElementById("modalLinks");
+
+    function openProjectModal(id) {
+      const project = PROJECTS.find((p) => p.id === Number(id));
+      if (!project) return;
+
+      modalMission.textContent = project.mission;
+      modalTitle.textContent = project.title;
+      modalImg.src = project.image;
+      modalImg.alt = "Скриншот проекта " + project.title;
+      modalImg.onerror = function () {
+        this.onerror = null;
+        this.src = makeFallbackImage(project.fallbackEmoji);
+      };
+
+      modalDesc.textContent = project.fullDesc;
+      modalLearned.textContent = project.learned;
+      modalPersonal.textContent = project.personal;
+
+      modalTech.innerHTML = project.tech
+        .map((t) => `<span class="chip">${t}</span>`)
+        .join("");
+
+      modalLinks.innerHTML = `
+        <a class="primary-link" href="${project.demo}" target="_blank" rel="noopener">Открыть демо / материалы</a>
+        <a href="${project.code}" target="_blank" rel="noopener">Исходный код на GitHub</a>
+      `;
+
+      modalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    projectsGrid.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-open]");
+      if (trigger) openProjectModal(trigger.dataset.open);
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalBackdrop.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    /* ============================================================
+       4. АНИМАЦИИ ПОЯВЛЕНИЯ ПРИ ПРОКРУТКЕ
+       ============================================================ */
+    const revealItems = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("visible"));
+    }
+
+    /* ============================================================
+       5. DEVELOPER TERMINAL (CHALLENGE)
+       ============================================================ */
+    const terminalBody = document.getElementById("terminalBody");
+    const terminalForm = document.getElementById("terminalForm");
+    const terminalInput = document.getElementById("terminalInput");
+
+    const history = [];
+    let historyIndex = -1;
+
+    function termPrint(text, className = "term-line") {
+      const div = document.createElement("div");
+      div.className = className;
+      div.textContent = text;
+      terminalBody.appendChild(div);
+      terminalBody.scrollTop = terminalBody.scrollHeight;
+    }
+
+    function termCommand(cmd) {
+      termPrint("evgeniy@portfolio:~$ " + cmd, "term-line term-cmd");
+    }
+
+    function runCommand(raw) {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+
+      termCommand(raw);
+
+      if (cmd === "help") {
+        termPrint(
+          [
+            "Доступные команды:",
+            "  help          — список команд",
+            "  about         — кратко обо мне",
+            "  skills        — навыки и технологии",
+            "  projects      — список всех 5 проектов",
+            "  project 1..5  — подробно о проекте",
+            "  goals         — следующие цели",
+            "  contact       — ссылки и контакты",
+            "  theme         — переключить тему",
+            "  clear         — очистить терминал"
+          ].join("\n")
+        );
+      } else if (cmd === "about") {
+        termPrint(
+          "Храпач Евгений, 17 лет. Начинающий AI-разработчик. Изучаю HTML, CSS, JavaScript, Python и использую AI как помощника в разработке."
+        );
+      } else if (cmd === "skills") {
+        termPrint(
+          "HTML, CSS, JavaScript, Canvas API, localStorage/JSON, Google Apps Script, Google Sheets, Telegram Bot API, Python, Streamlit, TMDB API, GitHub Pages."
+        );
+      } else if (cmd === "projects") {
+        termPrint("Мои 5 проектов:");
+        PROJECTS.forEach((p) => {
+          termPrint(`  ${p.id}. ${p.title} [${p.categoryLabel}] — ${p.shortDesc}`);
+        });
+        termPrint("Введите: project <номер> для подробностей.");
+      } else if (cmd.startsWith("project")) {
+        const num = Number(cmd.replace("project", "").trim());
+        const p = PROJECTS.find((item) => item.id === num);
+        if (!p) {
+          termPrint("Проект не найден. Введите projects, чтобы увидеть номера 1–5.");
+        } else {
+          termPrint(
+            [
+              `#${p.id} ${p.title} (${p.mission})`,
+              `Описание: ${p.fullDesc}`,
+              `Технологии: ${p.tech.join(", ")}`,
+              `Научился: ${p.learned}`,
+              `Мой вклад: ${p.personal}`
+            ].join("\n")
+          );
+        }
+      } else if (cmd === "goals") {
+        termPrint(
+          "Следующие цели: React/Vue, базы данных и backend, AI-приложения с LLM."
+        );
+      } else if (cmd === "contact") {
+        termPrint(
+          [
+            "GitHub:   https://github.com/johnny912875",
+            "Telegram: https://t.me/HQwside (@HQwside)",
+            "Email:    evgeniykhrapach2009@gmail.com",
+            "Сайт:     https://johnny912875.github.io/my-first-site/"
+          ].join("\n")
+        );
+      } else if (cmd === "theme") {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        setTheme(isDark ? "light" : "dark");
+        termPrint("Тема переключена: " + (isDark ? "светлая" : "тёмная"));
+      } else if (cmd === "clear") {
+        terminalBody.innerHTML = "";
+      } else {
+        termPrint(`Команда "${raw}" не найдена. Введите help.`);
+      }
+    }
+
+    termPrint("Добро пожаловать в Developer Terminal портфолио.");
+    termPrint("Введите help, чтобы увидеть список команд.");
+
+    terminalForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const value = terminalInput.value;
+      if (!value.trim()) return;
+
+      history.push(value);
+      historyIndex = history.length;
+      runCommand(value);
+      terminalInput.value = "";
+    });
+
+    terminalInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp") {
+        if (historyIndex > 0) {
+          historyIndex--;
+          terminalInput.value = history[historyIndex];
+        }
+        e.preventDefault();
+      } else if (e.key === "ArrowDown") {
+        if (historyIndex < history.length - 1) {
+          historyIndex++;
+          terminalInput.value = history[historyIndex];
+        } else {
+          historyIndex = history.length;
+          terminalInput.value = "";
+        }
+        e.preventDefault();
+      }
+    });
+
+    document.querySelectorAll(".term-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        runCommand(chip.dataset.cmd);
+      });
+    });
+
+    /* ============================================================
+       6. СТАРТ
+       ============================================================ */
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderFilters();
+    renderProjects();
   </script>
 </body>
 </html>
