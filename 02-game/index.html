@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Flappy Bird</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #70c5ce; font-family: Arial, sans-serif; user-select: none;
+  }
+  canvas { display: block; cursor: pointer; }
+
+  /* кнопки поверх игры */
+  .ui {
+    position: fixed; top: 16px; right: 16px;
+    display: flex; gap: 10px; z-index: 10;
+  }
+    /* Класс для кнопки по центру */
+  .center-btn {
+    position: fixed !important;
+    top: calc(50% + 130px) !important; /* 130px — это как раз под текстом */
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    right: auto !important;
+    padding: 15px 40px !important;
+    font-size: 20px !important;
+  }
+  .ui button {
+    padding: 10px 20px; font-size: 16px; font-weight: bold;
+    border: none; border-radius: 10px; cursor: pointer;
+    background: rgba(255,255,255,0.85);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+  }
+  .ui button:hover { background: #fff; }
+</style>
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<div class="ui">
+  <button id="pauseBtn">Пауза</button>
+  <button id="restartBtn">Перезапуск</button>
+</div>
+
+<script>
+// ================= 1. ЭЛЕМЕНТЫ И РАЗМЕРЫ =================
+const canvas = document.getElementById('game');
+const ctx    = canvas.getContext('2d');
+const pauseBtn   = document.getElementById('pauseBtn');
+const restartBtn = document.getElementById('restartBtn');
+
+let W = 0, H = 0;                 // размеры холста = размеры окна
+
+// ================= 2. НАСТРОЙКИ (темп замедлен) =================
+const GRAVITY    = 0.22;   // притяжение (было 0.45)
+const JUMP       = -6.2;   // сила прыжка (было -7.5)
+const PIPE_W     = 70;     // ширина трубы
+const PIPE_SPEED = 1.6;    // скорость труб (было 2.5)
+const PIPE_DIST  = 340;    // расстояние между трубами
+const GROUND_H   = 80;     // высота земли
+
+// ================= 3. ПЕРЕМЕННЫЕ ИГРЫ =================
+let state;      // 'ready' | 'playing' | 'paused' | 'over'
+let bird;       // объект птицы
+let pipes;      // массив труб
+let clouds;     // массив облаков
+let score;
+
+let highScore = Number(localStorage.getItem('flappyHighScore') || 0);
+
+// ================= 4. РАЗМЕР ПОД ОКНО =================
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+  if (bird) bird.x = W * 0.2;   // держим птицу на 20% ширины
+}
+
+// ================= 5. СБРОС ИГРЫ =================
+function createClouds() {
+  clouds = [];
+  for (let i = 0; i < 8; i++) {
+    clouds.push({
+      x: Math.random() * W,
+      y: 40 + Math.random() * (H * 0.4),
+      s: 0.6 + Math.random() * 0.9,      // масштаб
+      sp: 0.2 + Math.random() * 0.3      // скорость
+    });
+  }
+}
+
+function reset() {
+  bird  = { x: W * 0.2, y: H / 2, w: 40, h: 30, vy: 0 };
+  pipes = [];
+  score = 0;
+  state = 'ready';
+  pauseBtn.textContent = 'Пауза';
+  restartBtn.classList.remove('center-btn');
+  createClouds();
+}
+
+// ================= 6. ЛОГИКА =================
+function update() {
+  // облака плывут даже в паузе и в меню — для красоты
+  for (const c of clouds) {
+    c.x -= c.sp;
+    if (c.x < -160) {
+      c.x = W + 160;
+      c.y = 40 + Math.random() * (H * 0.4);
+    }
+  }
+
+  if (state !== 'playing') return;
+
+  // --- физика птицы ---
+  bird.vy += GRAVITY;
+  bird.y  += bird.vy;
+
+  // упали на землю
+  if (bird.y + bird.h >= H - GROUND_H) { gameOver(); return; }
+  // не улетаем за верх
+  if (bird.y < 0) { bird.y = 0; bird.vy = 0; }
+
+  // --- создание новой трубы ---
+  if (pipes.length === 0 || pipes[pipes.length - 1].x < W - PIPE_DIST) {
+    // проём подстраивается под высоту окна
+    const gap    = Math.min(210, Math.max(140, H * 0.3));
+    const minTop = 60;
+    const maxTop = H - GROUND_H - gap - 100;
+    const top    = minTop + Math.random() * Math.max(1, maxTop - minTop);
+    pipes.push({ x: W, top, gap, scored: false });
+  }
+
+  // --- движение труб и столкновения ---
+  for (const p of pipes) {
+    p.x -= PIPE_SPEED;
+
+    const hitX = bird.x < p.x + PIPE_W && bird.x + bird.w > p.x;
+    const hitY = bird.y < p.top || bird.y + bird.h > p.top + p.gap;
+    if (hitX && hitY) { gameOver(); return; }
+
+    // пролетели трубу -> +1 очко
+    if (!p.scored && p.x + PIPE_W < bird.x) {
+      p.scored = true;
+      score++;
+      if (score > highScore) {
+        highScore = score;
+        localStorage.setItem('flappyHighScore', highScore);
+      }
+    }
+  }
+
+  pipes = pipes.filter(p => p.x + PIPE_W > -20);
+}
+
+// ================= 7. ОТРИСОВКА =================
+function draw() {
+  ctx.save(); // <-- ДОБАВИТЬ 1
+
+  // Тряска экрана при проигрыше
+  if (state === 'over') { // <-- ДОБАВИТЬ 2
+    const shake = 10; // сила тряски (в пикселях)
+    ctx.translate(Math.random() * shake - shake / 2, Math.random() * shake - shake / 2);
+  }
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#4ec0e8');
+  sky.addColorStop(1, '#cdefff');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
+
+  drawClouds();
+  drawPipes();
+  drawGround();
+  drawBird();
+  drawHUD();
+}
+
+function drawClouds() {
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  for (const c of clouds) {
+    const s = c.s;
+    ctx.beginPath();
+    ctx.arc(c.x,            c.y,          26 * s, 0, Math.PI * 2);
+    ctx.arc(c.x + 30 * s,   c.y - 10 * s, 22 * s, 0, Math.PI * 2);
+    ctx.arc(c.x + 60 * s,   c.y,          26 * s, 0, Math.PI * 2);
+    ctx.arc(c.x + 30 * s,   c.y +  8 * s, 20 * s, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawPipes() {
+  for (const p of pipes) {
+    const bottomY = p.top + p.gap;
+    drawPipe(p.x, 0, PIPE_W, p.top, true);                        // верхняя
+    drawPipe(p.x, bottomY, PIPE_W, H - GROUND_H - bottomY, false); // нижняя
+  }
+}
+
+function drawPipe(x, y, w, h, isTop) {
+  if (h <= 0) return;
+
+  // тело трубы — горизонтальный градиент (объём)
+  const g = ctx.createLinearGradient(x, 0, x + w, 0);
+  g.addColorStop(0,    '#4fae3a');
+  g.addColorStop(0.35, '#a5ea7c');
+  g.addColorStop(0.6,  '#5ebd3f');
+  g.addColorStop(1,    '#2f7a22');
+  ctx.fillStyle = g;
+  ctx.fillRect(x, y, w, h);
+
+  ctx.strokeStyle = '#1f5c16';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(x + 1.5, y, w - 3, h);
+
+  // «шляпка» на конце трубы
+  const capH = 28;
+  const capX = x - 6;
+  const capW = w + 12;
+  const capY = isTop ? y + h - capH : y;
+
+  const cg = ctx.createLinearGradient(capX, 0, capX + capW, 0);
+  cg.addColorStop(0,    '#4fae3a');
+  cg.addColorStop(0.35, '#b8f18c');
+  cg.addColorStop(0.6,  '#5ebd3f');
+  cg.addColorStop(1,    '#2f7a22');
+  ctx.fillStyle = cg;
+  ctx.fillRect(capX, capY, capW, capH);
+  ctx.strokeStyle = '#1f5c16';
+  ctx.strokeRect(capX + 1.5, capY, capW - 3, capH);
+}
+
+function drawGround() {
+  const y = H - GROUND_H;
+
+  // трава
+  ctx.fillStyle = '#5fb54a';
+  ctx.fillRect(0, y, W, 14);
+
+  // земля с градиентом
+  const g = ctx.createLinearGradient(0, y + 14, 0, H);
+  g.addColorStop(0, '#e6cf8c');
+  g.addColorStop(1, '#b8954d');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, y + 14, W, GROUND_H - 14);
+
+  // диагональные полосы-текстура
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, y + 14, W, GROUND_H - 14);
+  ctx.clip();
+  ctx.strokeStyle = 'rgba(160,120,60,0.35)';
+  ctx.lineWidth = 10;
+  for (let i = -H; i < W + H; i += 40) {
+    ctx.beginPath();
+    ctx.moveTo(i, y + 14);
+    ctx.lineTo(i + 40, H);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawBird() {
+    ctx.restore();
+  const cx = bird.x + bird.w / 2;
+  const cy = bird.y + bird.h / 2;
+
+  // наклон зависит от скорости
+  const angle = Math.max(-0.5, Math.min(1.1, bird.vy * 0.07));
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(angle);
+
+  const rw = bird.w / 2;   // 20
+  const rh = bird.h / 2;   // 15
+
+  // тело
+  const bg = ctx.createLinearGradient(0, -rh, 0, rh);
+  bg.addColorStop(0, '#ffe066');
+  bg.addColorStop(1, '#f0a500');
+  ctx.fillStyle   = bg;
+  ctx.strokeStyle = '#b87700';
+  ctx.lineWidth   = 2;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, rw, rh, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // крыло
+  ctx.fillStyle = '#f7c948';
+  ctx.beginPath();
+  ctx.ellipse(-4, 3, 11, 7, -0.3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // глаз
+  ctx.fillStyle = '#fff';
+  ctx.beginPath();
+  ctx.arc(8, -5, 7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.fillStyle = '#222';
+  ctx.beginPath();
+  ctx.arc(10, -5, 3, 0, Math.PI * 2);
+  ctx.fill();
+
+  // клюв
+  ctx.fillStyle   = '#ff8c1a';
+  ctx.strokeStyle = '#c85c00';
+  ctx.beginPath();
+  ctx.moveTo(rw - 2, -1);
+  ctx.lineTo(rw + 12, 2);
+  ctx.lineTo(rw - 2, 6);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function drawHUD() {
+  ctx.textAlign = 'center';
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = 'rgba(0,0,0,0.6)';
+  ctx.fillStyle   = '#fff';
+
+  // счёт
+  ctx.font = 'bold 54px Arial';
+  ctx.strokeText(score, W / 2, 80);
+  ctx.fillText(score, W / 2, 80);
+
+  // рекорд
+  ctx.font = 'bold 18px Arial';
+  ctx.strokeText('Рекорд: ' + highScore, W / 2, 115);
+  ctx.fillText('Рекорд: ' + highScore, W / 2, 115);
+
+  if (state === 'ready') {
+    ctx.font = 'bold 24px Arial';
+    ctx.strokeText('Клик мышью — начать полёт', W / 2, H / 2 - 70);
+    ctx.fillText('Клик мышью — начать полёт', W / 2, H / 2 - 70);
+  }
+
+  if (state === 'paused') {
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 44px Arial';
+    ctx.fillText('ПАУЗА', W / 2, H / 2);
+  }
+
+  if (state === 'over') {
+    ctx.fillStyle = 'rgba(0,0,0,0.55)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 46px Arial';
+    ctx.fillText('ИГРА ОКОНЧЕНА', W / 2, H / 2 - 70);
+    ctx.font = 'bold 34px Arial';
+    ctx.fillText('Счёт: ' + score, W / 2, H / 2);
+    ctx.font = 'bold 20px Arial';
+    ctx.fillText('Рекорд: ' + highScore, W / 2, H / 2 + 45);
+    ctx.font = '18px Arial';
+    ctx.fillText('Нажми «Перезапуск»', W / 2, H / 2 + 90);
+  }
+}
+
+// ================= 8. КОНЕЦ ИГРЫ =================
+function gameOver() {
+  state = 'over';
+  restartBtn.classList.add('center-btn');
+}
+// ================= 9. УПРАВЛЕНИЕ =================
+canvas.addEventListener('mousedown', function (e) {
+  if (e.button !== 0) return;            // только левая кнопка
+
+  if (state === 'ready') {
+    state = 'playing';
+    bird.vy = JUMP;
+  } else if (state === 'playing') {
+    bird.vy = JUMP;
+  }
+});
+
+pauseBtn.addEventListener('click', function () {
+  if (state === 'playing') {
+    state = 'paused';
+    pauseBtn.textContent = 'Продолжить';
+  } else if (state === 'paused') {
+    state = 'playing';
+    pauseBtn.textContent = 'Пауза';
+  }
+});
+
+restartBtn.addEventListener('click', reset);
+
+// ================= 10. ЗАПУСК =================
+window.addEventListener('resize', resize);
+
+resize();
+reset();
+loop();
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
